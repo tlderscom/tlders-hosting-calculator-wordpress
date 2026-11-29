@@ -1,0 +1,22 @@
+/* TLDers Hosting Calculator. Uses --tlders-* variables from TLDers Core. */
+.tlders-calc__form { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .9rem 1rem; margin-bottom: 1.25rem; }
+.tlders-calc__field { display: flex; flex-direction: column; gap: .3rem; font-size: .92em; }
+.tlders-calc__field--wide { grid-column: 1 / -1; }
+.tlders-calc__field span { font-weight: 600; }
+.tlders-calc__field input, .tlders-calc__field select { padding: .55em .7em; font: inherit; border: 1px solid var(--tlders-border); border-radius: var(--tlders-radius); width: 100%; box-sizing: border-box; }
+.tlders-calc__field small { color: var(--tlders-muted); font-size: .85em; }
+.tlders-calc__out[aria-busy="true"] { opacity: .6; transition: opacity .2s; }
+.tlders-calc__plan { display: flex; flex-direction: column; gap: .15rem; padding: 1rem 1.2rem; border-radius: var(--tlders-radius); background: var(--tlders-accent); color: var(--tlders-accent-text); margin-bottom: 1rem; }
+.tlders-calc__plan span { font-size: .85em; opacity: .9; }
+.tlders-calc__plan strong { font-size: 1.5rem; line-height: 1.2; }
+.tlders-calc__plan em { font-style: normal; opacity: .95; }
+.tlders-calc__stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .6rem; margin-bottom: 1rem; }
+.tlders-calc__stat { padding: .7rem .8rem; border: 1px solid var(--tlders-border); border-radius: var(--tlders-radius); display: flex; flex-direction: column; gap: .2rem; }
+.tlders-calc__stat span { font-size: .8em; color: var(--tlders-muted); }
+.tlders-calc__stat b { font-size: 1.15em; }
+.tlders-calc__why { margin: 0 0 1rem; padding-left: 1.2rem; }
+.tlders-calc__match { font-size: 1.05rem; margin: 0 0 .5rem; }
+.tlders-calc__hosts { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.tlders-calc__hosts li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .5rem .8rem; border: 1px solid var(--tlders-border); border-radius: var(--tlders-radius); }
+.tlders-calc__hosts li > a:first-child { font-weight: 700; text-decoration: none; }
+.tlders-calc__hosts .tlders-btn { margin-left: auto; padding: .35em .9em; font-size: .88em; text-decoration: none; }

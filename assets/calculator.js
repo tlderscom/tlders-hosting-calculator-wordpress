@@ -36,12 +36,17 @@
 			var mine = ++seq;
 			out.setAttribute('aria-busy', 'true');
 			T.api('hosting-calculator', Object.fromEntries(new FormData(form)))
-				.then(function (r) { if (mine === seq) out.innerHTML = render(r); })
+				.then(function (r) {
+					if (mine !== seq) return;
+					out.innerHTML = render(r);
+					/* For TLDers Pro (email results, report). */
+					root.dispatchEvent(new CustomEvent('tlders:calc', { bubbles: true, detail: { result: r, inputs: Object.fromEntries(new FormData(form)) } }));
+				})
 				.catch(function (e) { if (mine === seq) out.innerHTML = '<p class="tlders-error" role="alert">' + esc(e.message) + '</p>'; })
 				.finally(function () { if (mine === seq) out.removeAttribute('aria-busy'); });
 		}
 		form.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 300); });
-		form.type.addEventListener('change', function () {
+		if (form.type.tagName === 'SELECT') form.type.addEventListener('change', function () {
 			var mb = form.type.options[form.type.selectedIndex].getAttribute('data-mb');
 			if (mb) form.page_mb.value = mb; // Sensible default page size per site type.
 		});

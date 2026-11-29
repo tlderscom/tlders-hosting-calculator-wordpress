@@ -2,7 +2,7 @@
 
 Help visitors choose the right hosting. Based on their site type and traffic, the calculator estimates bandwidth, storage and peak load, recommends a hosting type with RAM and CPU guidance and a typical price, and lists matching providers.
 
-**Requires:** [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress) **0.2.0 or newer**.
+**Requires:** [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress) **0.3.0 or newer**.
 **Works with:** [TLDers Hosting Affiliates](https://github.com/tlderscom/tlders-hosting-affiliates-wordpress) (optional): "Hosts that fit" lists your providers of the recommended type.
 
 **Requirements:** WordPress 6.5+, PHP 8.0+.
@@ -28,6 +28,20 @@ These are simple, explainable rules of thumb, shown to the visitor:
 |---|---|
 | `[tlders_hosting_calculator]` | The calculator |
 | `[tlders_hosting_calculator type="shop" visitors="20000"]` | Pre-filled for a shop with 20,000 visitors |
+
+## Free and Pro
+Everything above is free and complete. [TLDers Pro](https://tlders.com/) adds:
+- **Your own rules:** change the thresholds (peak load and bandwidth per plan), price ranges and rules of thumb in **TLDers → Hosting Calculator**.
+- **"Email me my results":** visitors can email themselves the estimate; addresses are kept as leads (with an optional newsletter opt-in) and can be exported as CSV.
+- **Saved presets:** several calculators with their own title, defaults and hidden fields, e.g. `[tlders_hosting_calculator preset="shop"]`.
+- **Calculator report:** the site types and traffic visitors enter, the plans recommended and the hosts clicked.
+
+**Hooks** (version 0.2.0):
+- `tlders_calc_rules`, `tlders_calc_site_types` and `tlders_calc_plan_types` filter the rules of thumb (each receives the preset); `tlders_calc_estimate` filters the result.
+- `tlders_calc_form` sets the form defaults, hidden fields and title; `tlders_calc_rendered` runs after the form; the `tlders:calc` browser event carries each result.
+
+## Your data
+Settings are removed on uninstall only if you choose to delete data. See `uninstall.php`.
 
 ## Install
 Copy this folder to `wp-content/plugins/tlders-hosting-calculator/` (the folder must be named `tlders-hosting-calculator`), or zip it and upload it in **Plugins → Add New → Upload**. Then activate it.

@@ -3,7 +3,7 @@
  * Plugin Name:       TLDers Hosting Calculator
  * Plugin URI:        https://tlders.com/
  * Description:       Estimate hosting requirements and costs: bandwidth, storage, peak load, the right hosting type and matching providers. Shortcode: [tlders_hosting_calculator]
- * Version:           0.2.0
+ * Version:           0.2.1
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Requires Plugins:  tlders-core

@@ -2,10 +2,10 @@
 Contributors: tlders
 Tags: hosting, calculator, bandwidth, vps, hosting cost
 Requires at least: 6.5
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 8.0
 Requires Plugins: tlders-core
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,9 @@ Deleting the plugin keeps its settings unless you tick **Delete a TLDers plugin'
 This plugin does not connect to any external service. Estimates are calculated on your own site.
 
 == Changelog ==
+
+= 0.2.1 =
+* Tested with WordPress 7.1. Code fixes found by Plugin Check.
 
 = 0.2.0 =
 * Free vs Pro: Pro feature declarations and hooks for TLDers Pro.

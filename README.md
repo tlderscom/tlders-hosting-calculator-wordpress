@@ -2,7 +2,7 @@
 
 Help visitors choose the right hosting. Based on their site type and traffic, the calculator estimates bandwidth, storage and peak load, recommends a hosting type with RAM and CPU guidance and a typical price, and lists matching providers.
 
-**Requires:** [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress) **0.3.0 or newer**.
+**Requires:** [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress) **0.4.0 or newer**.
 **Works with:** [TLDers Hosting Affiliates](https://github.com/tlderscom/tlders-hosting-affiliates-wordpress) (optional): "Hosts that fit" lists your providers of the recommended type.
 
 **Requirements:** WordPress 6.5+, PHP 8.0+.

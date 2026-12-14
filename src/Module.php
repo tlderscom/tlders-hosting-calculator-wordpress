@@ -19,7 +19,7 @@ final class Module extends Base {
 	}
 
 	public function version(): string {
-		return '0.2.1';
+		return '0.2.2';
 	}
 
 	public function description(): string {
@@ -160,7 +160,7 @@ final class Module extends Base {
 		$html .= $field( 'email', __( 'Email accounts on the host', 'tlders-hosting-calculator' ), 'type="number" min="0" max="1000" step="1"' );
 		$html .= '</form><div class="tlders-calc__out" aria-live="polite"></div></div>';
 		do_action( 'tlders_calc_rendered', $preset );
-		return $html;
+		return self::kses( $html );
 	}
 
 	protected function render_settings_extra(): void {
@@ -168,7 +168,7 @@ final class Module extends Base {
 		do_action( 'tlders_calculator_settings_extra', $this );
 		foreach ( array_keys( $this->pro_features() ) as $id ) {
 			if ( ! Features::can_use( $id ) ) {
-				echo Features::locked( $id ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in locked().
+				echo wp_kses( Features::locked( $id ), \TLDers\Core\Module::allowed_html() );
 			}
 		}
 	}
